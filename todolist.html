@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            background-color: rgb(26, 63, 63);
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            width: 40%;
+            height: 50vh;
+            background-color: rgb(180, 240, 52);
+            border: solid green 5px;
+            border-radius: 10px;
+        }
+        li {
+            background-color: aqua;
+            width: 95%;
+            font-size: 20px;
+            position: absolute;
+            right: 29px;
+            border-radius: 10px;
+            margin-top: 10px;
+            border: solid green;
+           
+           
+        }
+        ul li {
+            list-style: none;
+            user-select: none;
+            position: relative;
+            padding-left: 30px;
+            cursor: pointer;
+        }
+        ul li::before {
+            left: 1px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            position: absolute;
+            content: "";
+            background-image: url(static/uncheck.jpg);
+            background-size: cover;
+            background-position: center;
+        }
+        ul li.checked{
+            text-decoration: line-through;
+            color: gray;
+        }
+        ul li.checked::before {
+            background-image: url(static/check.jpg);
+        }
+        ul li span{
+           position: absolute;
+           right: 10px;
+           top: 1px;
+           background-color: gray;
+           color: white;
+           border-radius: 50%;
+           width: 20px;
+           height: 20px;
+           text-align: center;
+           line-height: 20px;
+           cursor: pointer;
+        }
+        input {
+            padding: 10px 5px;
+            background-color: rgba(138, 138, 138, 0.288);
+            color: rgb(0, 0, 0);
+            font-size: 1rem;
+        }
+        button {
+            background-color: yellow;
+            padding: 10px 10px;
+            font-size: large;
+            font-family: monospace;
+            color: white;
+            text-shadow: 0px 0px 3px black;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: rgb(189, 189, 51);
+        }
+        .keys button {
+            background-color: gray;
+            margin-top: 10px;
+        }
+        .calculator {
+            display: flex;
+            border-radius: 10px;
+            height: 40vh;
+            padding: 10px;
+            justify-content: center;
+            flex-direction: column;
+            align-items: center;
+            width: 300px;
+            background-color: rgb(255, 255, 255);
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <input type="text" placeholder="add list..." id="addlist">
+        <button onclick="addlist()"><b>Add</b></button>
+        <div class="row">
+            <ul id="listcontainer">
+                <li class="checked">task</li>
+            </ul>
+        </div>
+    </div>
+
+
+<script>
+
+    const inputbox = document.getElementById('addlist');
+    const list = document.getElementById('listcontainer');
+    const display = document.getElementById('display');
+
+    function addlist() {
+        if(inputbox.value === '') {
+            alert("put something")
+            
+        } else {
+        let li = document.createElement("Li");
+        li.innerHTML = inputbox.value;
+        list.appendChild(li);
+        let span = document.createElement("span");
+
+        span.innerHTML = "\u00d7";
+        li.appendChild(span);
+    }
+    inputbox.value = "";
+    saveData();
+}
+list.addEventListener("click", function(e){
+    if(e.target.tagName === "LI") {
+        e.target.classList.toggle("checked");
+    saveData();    
+    } else if(e.target.tagName === "SPAN") {
+        e.target.parentElement. remove();
+        saveData();
+    }
+}, false);
+
+function saveData() {
+    localStorage.setItem ("data", listcontainer.innerHTML);
+}
+function showList () {
+    listcontainer.innerHTML = localStorage.getItem("data");
+}
+showList();
+
+
+
+</script>
+</body>
+</html>
